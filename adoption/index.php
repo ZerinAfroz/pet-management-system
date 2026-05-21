@@ -3,7 +3,10 @@ session_start();
 require_once __DIR__ . '/../includes/db.php';
 require_once __DIR__ . '/../includes/functions.php';
 require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/../includes/upload_helper.php';
+require_once __DIR__ . '/../includes/notifications.php';
 requireLogin();
+requireRole(['admin', 'staff']);
 
 $pageTitle = 'Donate Pet - Pet Management';
 $currentPage = 'donate';
@@ -36,7 +39,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $stmt = mysqli_prepare($DbConnect, "INSERT INTO pet_information (PetID, PetName, Age, Breed, Status) VALUES (?, ?, ?, ?, ?)");
                 mysqli_stmt_bind_param($stmt, "ssiss", $PetID, $PetName, $Age, $Breed, $Status);
                 
-                if (mysqli_stmt_execute($stmt)) {
+                    if (mysqli_stmt_execute($stmt)) {
+                    if (!empty($_FILES['photo']['name'])) {
+                        $upload = uploadPetPhoto($_FILES['photo'], $PetID);
+                        if ($upload['success']) {
+                            $updateStmt = mysqli_prepare($DbConnect, "UPDATE pet_information SET photo=? WHERE PetID=?");
+                            mysqli_stmt_bind_param($updateStmt, "ss", $upload['filename'], $PetID);
+                            mysqli_stmt_execute($updateStmt);
+                            mysqli_stmt_close($updateStmt);
+                        }
+                    }
+
+                    $adminResult = mysqli_query($DbConnect, "SELECT id FROM users WHERE role='admin' LIMIT 1");
+                    $admin = mysqli_fetch_assoc($adminResult);
+                    if ($admin) {
+                        createNotification($DbConnect, $admin['id'], 'New Pet Added', $PetName . ' has been added to the system.', 'info');
+                    }
+
                     setFlash('success', 'Pet added successfully!');
                     redirect('/pet-management/adoption/pets.php');
                 } else {
@@ -65,7 +84,7 @@ require_once __DIR__ . '/../includes/header.php';
         <?php if (!empty($errors['general'])): ?>
             <div class="flash flash-error"><?php echo sanitize($errors['general']); ?></div>
         <?php endif; ?>
-        <form method="POST" action="">
+        <form method="POST" action="" enctype="multipart/form-data">
             <input type="hidden" name="csrf_token" value="<?php echo $csrf; ?>">
             <div class="form-group">
                 <label for="pet-id">Pet ID:</label>
@@ -104,6 +123,11 @@ require_once __DIR__ . '/../includes/header.php';
                 <?php if (!empty($errors['Status'])): ?>
                     <ul class="error-list"><li><?php echo sanitize($errors['Status']); ?></li></ul>
                 <?php endif; ?>
+            </div>
+            <div class="form-group">
+                <label for="photo">Pet Photo:</label>
+                <input type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/webp,image/gif">
+                <small style="color:var(--gray);">Optional. Max 5MB. JPG, PNG, WebP, GIF.</small>
             </div>
             <button type="submit" class="btn btn-success btn-block">Add to Pet List</button>
         </form>
