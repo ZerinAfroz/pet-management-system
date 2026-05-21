@@ -31,7 +31,9 @@ require_once __DIR__ . '/../includes/header.php';
                     <th>Pet ID</th>
                     <th>Adopter Name</th>
                     <th>Contact</th>
+                    <th>Address</th>
                     <th>Adoption Date</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -42,11 +44,22 @@ require_once __DIR__ . '/../includes/header.php';
                             <td><?php echo sanitize($row['PetID']); ?></td>
                             <td><?php echo sanitize($row['AdopterName']); ?></td>
                             <td><?php echo sanitize($row['Contact']); ?></td>
+                            <td><?php echo sanitize($row['Address']); ?></td>
                             <td><?php echo sanitize($row['AdoptionDate']); ?></td>
+                            <td class="actions">
+                                <form method="POST" action="delete_adoption.php" style="display:inline-flex;align-items:center;gap:8px;" onsubmit="return confirm('Delete this adoption record?');">
+                                    <input type="hidden" name="AdoptionID" value="<?php echo sanitize($row['AdoptionID']); ?>">
+                                    <input type="hidden" name="csrf_token" value="<?php echo generateCSRFToken(); ?>">
+                                    <label style="font-size:12px;white-space:nowrap;">
+                                        <input type="checkbox" name="revert_status"> Revert to available
+                                    </label>
+                                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                </form>
+                            </td>
                         </tr>
                     <?php endwhile; ?>
                 <?php else: ?>
-                    <tr><td colspan="5" style="text-align: center;">No adoption records found</td></tr>
+                    <tr><td colspan="7" style="text-align: center;">No adoption records found</td></tr>
                 <?php endif; ?>
             </tbody>
         </table>

@@ -1,0 +1,2 @@
+ALTER TABLE `adoption` ADD COLUMN IF NOT EXISTS `Address` TEXT AFTER `Contact`;
+ALTER TABLE `adoption` ADD COLUMN IF NOT EXISTS `Reason` TEXT AFTER `Address`;

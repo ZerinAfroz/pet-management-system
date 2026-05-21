@@ -5,6 +5,7 @@ CREATE TABLE IF NOT EXISTS `users` (
   `id` INT AUTO_INCREMENT PRIMARY KEY,
   `username` VARCHAR(50) NOT NULL UNIQUE,
   `password` VARCHAR(255) NOT NULL,
+  `role` ENUM('admin', 'staff', 'user') DEFAULT 'user',
   `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -13,7 +14,8 @@ CREATE TABLE IF NOT EXISTS `pet_information` (
   `PetName` VARCHAR(100) NOT NULL,
   `Age` INT NOT NULL,
   `Breed` VARCHAR(100) NOT NULL,
-  `Status` ENUM('available', 'adopted') DEFAULT 'available'
+  `Status` ENUM('available', 'adopted') DEFAULT 'available',
+  `photo` VARCHAR(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE IF NOT EXISTS `adoption` (
@@ -21,6 +23,8 @@ CREATE TABLE IF NOT EXISTS `adoption` (
   `PetID` VARCHAR(20) NOT NULL,
   `AdopterName` VARCHAR(100) NOT NULL,
   `Contact` VARCHAR(20) NOT NULL,
+  `Address` TEXT,
+  `Reason` TEXT,
   `AdoptionDate` DATE NOT NULL,
   FOREIGN KEY (`PetID`) REFERENCES `pet_information`(`PetID`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
@@ -47,4 +51,15 @@ CREATE TABLE IF NOT EXISTS `appointment_information` (
   `Reason` TEXT NOT NULL,
   FOREIGN KEY (`PetID`) REFERENCES `pet_information`(`PetID`),
   FOREIGN KEY (`DoctorID`) REFERENCES `doctor_information`(`DoctorID`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS `notifications` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `user_id` INT NOT NULL,
+  `title` VARCHAR(255) NOT NULL,
+  `message` TEXT NOT NULL,
+  `type` ENUM('info', 'success', 'warning', 'danger') DEFAULT 'info',
+  `is_read` TINYINT(1) DEFAULT 0,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
