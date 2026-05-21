@@ -3,6 +3,7 @@ session_start();
 require_once __DIR__ . '/../includes/db.php';
 require_once __DIR__ . '/../includes/functions.php';
 require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/../includes/notifications.php';
 requireLogin();
 
 $pageTitle = 'Book Appointment - Pet Management';
@@ -63,6 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 mysqli_stmt_bind_param($stmt, "sssss", $AppointmentID, $PetID, $DoctorID, $Date, $Reason);
                 
                 if (mysqli_stmt_execute($stmt)) {
+                    createNotification($DbConnect, $_SESSION['user_id'], 'Appointment Booked', 'Your appointment has been booked for ' . $Date . '.', 'success');
                     setFlash('success', 'Appointment booked successfully!');
                     redirect('/pet-management/veterinary/appointments.php');
                 } else {
