@@ -42,9 +42,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             mysqli_stmt_bind_param($stmt, "sss", $username, $hashedPassword, $role);
             if (mysqli_stmt_execute($stmt)) {
                 $newUserId = mysqli_insert_id($DbConnect);
-                logAction($DbConnect, 'CREATE', 'users', $newUserId, 'User ' . $username . ' registered');
 
                 login($username, $password);
+
+                logAction($DbConnect, 'CREATE', 'users', $newUserId, 'User ' . $username . ' registered');
+
                 setFlash('success', 'Welcome, ' . sanitize($username) . '! Your account has been created.');
                 redirect('/pet-management/dashboard.php');
             } else {
