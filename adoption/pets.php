@@ -64,6 +64,9 @@ require_once __DIR__ . '/../includes/header.php';
 <div class="container">
     <h1>Pet Information</h1>
     <p class="motto">"For adoption please contact +8801307465986"</p>
+    <?php if (hasRole(['admin', 'staff'])): ?>
+        <a href="export_pets.php" class="btn btn-sm btn-primary" style="margin-bottom:15px;">Export CSV</a>
+    <?php endif; ?>
     
     <div class="search-filter">
         <form method="GET" action="">
@@ -110,7 +113,7 @@ require_once __DIR__ . '/../includes/header.php';
                                 <?php endif; ?>
                             </td>
                             <td><?php echo sanitize($row['PetID']); ?></td>
-                            <td><?php echo sanitize($row['PetName']); ?></td>
+                            <td><a href="pet_detail.php?id=<?php echo urlencode($row['PetID']); ?>" class="pet-link"><?php echo sanitize($row['PetName']); ?></a></td>
                             <td><?php echo sanitize($row['Age']); ?></td>
                             <td><?php echo sanitize($row['Breed']); ?></td>
                             <td class="status-<?php echo sanitize(strtolower($row['Status'])); ?>">

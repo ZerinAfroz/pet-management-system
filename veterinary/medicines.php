@@ -70,6 +70,9 @@ require_once __DIR__ . '/../includes/header.php';
 
 <div class="container">
     <h1>Medicine Information</h1>
+    <?php if (hasRole(['admin', 'staff'])): ?>
+        <a href="export_medicines.php" class="btn btn-sm btn-primary" style="margin-bottom:15px;">Export CSV</a>
+    <?php endif; ?>
     <p class="motto">To Buy Medicines Contact: 01307598687</p>
     <a href="add_medicine.php" class="btn btn-primary" style="margin-bottom:15px;">+ Add Medicine</a>
     

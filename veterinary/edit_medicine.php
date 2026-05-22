@@ -3,6 +3,7 @@ session_start();
 require_once __DIR__ . '/../includes/db.php';
 require_once __DIR__ . '/../includes/functions.php';
 require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/../includes/audit.php';
 requireLogin();
 requireRole(['admin', 'staff']);
 
@@ -42,6 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt = mysqli_prepare($DbConnect, "UPDATE medicine_information SET Name=?, Description=?, Price=? WHERE MedicineID=?");
             mysqli_stmt_bind_param($stmt, "ssds", $Name, $Description, $Price, $medicineId);
             if (mysqli_stmt_execute($stmt)) {
+                logAction($DbConnect, 'UPDATE', 'medicine_information', $medicineId, 'Medicine ' . $Name . ' updated');
                 setFlash('success', 'Medicine updated successfully!');
                 redirect('/pet-management/veterinary/medicines.php');
             } else {

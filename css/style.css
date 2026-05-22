@@ -833,6 +833,84 @@ table .status-adopted {
     font-size: 14px;
 }
 
+.status-badge {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    display: inline-block;
+}
+
+.status-pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.status-confirmed {
+    background: #cce5ff;
+    color: #004085;
+}
+
+.status-completed {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status-cancelled {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.pet-detail-header {
+    display: flex;
+    gap: 30px;
+    background: var(--white);
+    padding: 30px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.pet-detail-photo {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: var(--radius);
+}
+
+.pet-detail-info h1 {
+    margin: 0 0 15px;
+}
+
+.pet-meta {
+    display: flex;
+    gap: 20px;
+    color: var(--gray);
+    margin-bottom: 15px;
+}
+
+.pet-link {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.pet-link:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .pet-detail-header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .pet-meta {
+        flex-direction: column;
+        gap: 5px;
+    }
+}
+
 .quick-actions {
     margin-top: 30px;
 }

@@ -16,6 +16,7 @@ $unreadCount = getUnreadCount($DbConnect, $_SESSION['user_id']);
     <a href="/pet-management/veterinary/medicines.php" class="<?php echo $current === 'medicines' ? 'active' : ''; ?>">Medicines</a>
     <?php if (hasRole('admin')): ?>
         <a href="/pet-management/admin/users.php" class="<?php echo $current === 'users' ? 'active' : ''; ?>">Users</a>
+        <a href="/pet-management/admin/audit_logs.php" class="<?php echo $current === 'audit' ? 'active' : ''; ?>">Audit Logs</a>
     <?php endif; ?>
     <div class="notification-dropdown">
         <button class="notification-btn" onclick="toggleNotifications()">

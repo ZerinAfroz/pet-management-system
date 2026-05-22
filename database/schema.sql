@@ -49,6 +49,7 @@ CREATE TABLE IF NOT EXISTS `appointment_information` (
   `DoctorID` VARCHAR(20) NOT NULL,
   `Date` DATE NOT NULL,
   `Reason` TEXT NOT NULL,
+  `status` ENUM('pending', 'confirmed', 'completed', 'cancelled') DEFAULT 'pending',
   FOREIGN KEY (`PetID`) REFERENCES `pet_information`(`PetID`),
   FOREIGN KEY (`DoctorID`) REFERENCES `doctor_information`(`DoctorID`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
@@ -60,6 +61,18 @@ CREATE TABLE IF NOT EXISTS `notifications` (
   `message` TEXT NOT NULL,
   `type` ENUM('info', 'success', 'warning', 'danger') DEFAULT 'info',
   `is_read` TINYINT(1) DEFAULT 0,
+  `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS `audit_logs` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `user_id` INT NOT NULL,
+  `action` VARCHAR(100) NOT NULL,
+  `table_name` VARCHAR(100) NOT NULL,
+  `record_id` VARCHAR(100),
+  `details` TEXT,
+  `ip_address` VARCHAR(45),
   `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

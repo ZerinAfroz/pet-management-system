@@ -4,6 +4,7 @@ require_once __DIR__ . '/../includes/db.php';
 require_once __DIR__ . '/../includes/functions.php';
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/notifications.php';
+require_once __DIR__ . '/../includes/audit.php';
 requireLogin();
 requireRole(['admin', 'staff']);
 
@@ -44,6 +45,7 @@ if (mysqli_stmt_execute($stmt)) {
             createNotification($DbConnect, $admin['id'], 'Doctor Removed', $docInfo['Name'] . ' has been removed from the system.', 'danger');
         }
     }
+    logAction($DbConnect, 'DELETE', 'doctor_information', $doctorId, 'Doctor ' . ($docInfo['Name'] ?? $doctorId) . ' deleted');
     setFlash('success', 'Doctor deleted successfully!');
 } else {
     setFlash('error', 'Failed to delete doctor.');

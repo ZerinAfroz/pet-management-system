@@ -4,6 +4,7 @@ require_once __DIR__ . '/../includes/db.php';
 require_once __DIR__ . '/../includes/functions.php';
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/notifications.php';
+require_once __DIR__ . '/../includes/audit.php';
 requireLogin();
 
 $pageTitle = 'Edit Appointment - Pet Management';
@@ -62,6 +63,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 while ($admin = mysqli_fetch_assoc($adminResult)) {
                     createNotification($DbConnect, $admin['id'], 'Appointment Updated', 'Appointment for ' . ($petInfo['PetName'] ?? $PetID) . ' has been rescheduled to ' . $Date . '.', 'info');
                 }
+
+                logAction($DbConnect, 'UPDATE', 'appointment_information', $AppointmentID, 'Appointment rescheduled to ' . $Date);
 
                 setFlash('success', 'Appointment updated successfully!');
                 redirect('/pet-management/veterinary/appointments.php');

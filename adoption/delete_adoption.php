@@ -3,6 +3,7 @@ session_start();
 require_once __DIR__ . '/../includes/db.php';
 require_once __DIR__ . '/../includes/functions.php';
 require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/../includes/audit.php';
 requireLogin();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -39,6 +40,7 @@ if (mysqli_stmt_execute($deleteStmt)) {
         mysqli_stmt_execute($updateStmt);
         mysqli_stmt_close($updateStmt);
     }
+    logAction($DbConnect, 'DELETE', 'adoption', $adoptionId, 'Adoption record deleted, pet status reverted: ' . ($revertStatus ? 'yes' : 'no'));
     setFlash('success', 'Adoption record deleted successfully!');
 } else {
     setFlash('error', 'Failed to delete adoption record.');

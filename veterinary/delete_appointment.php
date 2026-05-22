@@ -4,6 +4,7 @@ require_once __DIR__ . '/../includes/db.php';
 require_once __DIR__ . '/../includes/functions.php';
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/notifications.php';
+require_once __DIR__ . '/../includes/audit.php';
 requireLogin();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -33,6 +34,7 @@ if (mysqli_stmt_execute($stmt)) {
             createNotification($DbConnect, $admin['id'], 'Appointment Cancelled', 'Appointment for ' . $aptInfo['PetName'] . ' with ' . $aptInfo['DoctorName'] . ' was cancelled.', 'warning');
         }
     }
+    logAction($DbConnect, 'DELETE', 'appointment_information', $appointmentId, 'Appointment deleted');
     setFlash('success', 'Appointment deleted successfully!');
 } else {
     setFlash('error', 'Failed to delete appointment.');

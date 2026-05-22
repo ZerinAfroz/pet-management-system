@@ -5,6 +5,7 @@ require_once __DIR__ . '/../includes/functions.php';
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/upload_helper.php';
 require_once __DIR__ . '/../includes/notifications.php';
+require_once __DIR__ . '/../includes/audit.php';
 requireLogin();
 requireRole(['admin', 'staff']);
 
@@ -55,6 +56,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     if ($admin) {
                         createNotification($DbConnect, $admin['id'], 'New Pet Added', $PetName . ' has been added to the system.', 'info');
                     }
+
+                    logAction($DbConnect, 'CREATE', 'pet_information', $PetID, 'Pet ' . $PetName . ' added');
 
                     setFlash('success', 'Pet added successfully!');
                     redirect('/pet-management/adoption/pets.php');

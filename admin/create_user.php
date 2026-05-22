@@ -4,6 +4,7 @@ require_once __DIR__ . '/../includes/db.php';
 require_once __DIR__ . '/../includes/functions.php';
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/notifications.php';
+require_once __DIR__ . '/../includes/audit.php';
 requireLogin();
 requireRole('admin');
 
@@ -30,13 +31,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
                 $stmt = mysqli_prepare($DbConnect, "INSERT INTO users (username, password, role) VALUES (?, ?, ?)");
                 mysqli_stmt_bind_param($stmt, "sss", $username, $hashedPassword, $role);
-                if (mysqli_stmt_execute($stmt)) {
-                    $newUserId = mysqli_insert_id($DbConnect);
-                    $adminResult = mysqli_query($DbConnect, "SELECT id FROM users WHERE role='admin'");
-                    while ($admin = mysqli_fetch_assoc($adminResult)) {
-                        createNotification($DbConnect, $admin['id'], 'New User Created', $username . ' has been added as ' . ucfirst($role) . '.', 'info');
-                    }
-                    setFlash('success', 'User created successfully!');
+                    if (mysqli_stmt_execute($stmt)) {
+                        $newUserId = mysqli_insert_id($DbConnect);
+                        $adminResult = mysqli_query($DbConnect, "SELECT id FROM users WHERE role='admin'");
+                        while ($admin = mysqli_fetch_assoc($adminResult)) {
+                            createNotification($DbConnect, $admin['id'], 'New User Created', $username . ' has been added as ' . ucfirst($role) . '.', 'info');
+                        }
+                        logAction($DbConnect, 'CREATE', 'users', $newUserId, 'User ' . $username . ' created with role ' . $role);
+                        setFlash('success', 'User created successfully!');
                     redirect('/pet-management/admin/users.php');
                 } else {
                     $errors['general'] = 'Failed to create user.';

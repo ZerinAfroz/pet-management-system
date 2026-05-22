@@ -4,6 +4,7 @@ require_once __DIR__ . '/../includes/db.php';
 require_once __DIR__ . '/../includes/functions.php';
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/notifications.php';
+require_once __DIR__ . '/../includes/audit.php';
 requireLogin();
 
 $pageTitle = 'Adopt Pet - Pet Management';
@@ -64,6 +65,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 if ($admin) {
                     createNotification($DbConnect, $admin['id'], 'New Adoption', $_SESSION['username'] . ' has adopted ' . $pet['PetName'], 'info');
                 }
+
+                logAction($DbConnect, 'CREATE', 'adoption', $adoptionId, 'Pet ' . $pet['PetName'] . ' adopted by ' . $AdopterName);
 
                 setFlash('success', 'Adoption successful! ' . $pet['PetName'] . ' has been adopted.');
                 redirect('/pet-management/adoption/records.php');

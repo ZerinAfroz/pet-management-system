@@ -4,6 +4,7 @@ require_once __DIR__ . '/../includes/db.php';
 require_once __DIR__ . '/../includes/functions.php';
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/notifications.php';
+require_once __DIR__ . '/../includes/audit.php';
 requireLogin();
 requireRole(['admin', 'staff']);
 
@@ -44,6 +45,7 @@ if (mysqli_stmt_execute($stmt)) {
             createNotification($DbConnect, $admin['id'], 'Pet Removed', $petInfo['PetName'] . ' has been removed from the system.', 'danger');
         }
     }
+    logAction($DbConnect, 'DELETE', 'pet_information', $petId, 'Pet ' . ($petInfo['PetName'] ?? $petId) . ' deleted');
     setFlash('success', 'Pet deleted successfully!');
 } else {
     setFlash('error', 'Failed to delete pet.');

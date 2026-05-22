@@ -72,6 +72,9 @@ require_once __DIR__ . '/../includes/header.php';
 
 <div class="container">
     <h1>Appointment Information</h1>
+    <?php if (hasRole(['admin', 'staff'])): ?>
+        <a href="export_appointments.php" class="btn btn-sm btn-primary" style="margin-bottom:15px;">Export CSV</a>
+    <?php endif; ?>
     
     <div class="search-filter">
         <form method="GET" action="">
@@ -99,6 +102,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <th>Doctor</th>
                     <th>Date</th>
                     <th>Reason</th>
+                    <th>Status</th>
                     <th>Actions</th>
                 </tr>
             </thead>
@@ -111,7 +115,36 @@ require_once __DIR__ . '/../includes/header.php';
                             <td><?php echo sanitize($row['DoctorName'] ?? $row['DoctorID']); ?></td>
                             <td><?php echo sanitize($row['Date']); ?></td>
                             <td><?php echo sanitize($row['Reason']); ?></td>
+                            <td>
+                                <span class="status-badge status-<?php echo sanitize($row['status'] ?? 'pending'); ?>">
+                                    <?php echo sanitize(ucfirst($row['status'] ?? 'pending')); ?>
+                                </span>
+                            </td>
                             <td class="actions">
+                                <?php if (hasRole(['admin', 'staff']) && ($row['status'] ?? 'pending') === 'pending'): ?>
+                                    <form method="POST" action="update_appointment_status.php" style="display:inline;">
+                                        <input type="hidden" name="AppointmentID" value="<?php echo sanitize($row['AppointmentID']); ?>">
+                                        <input type="hidden" name="status" value="confirmed">
+                                        <input type="hidden" name="csrf_token" value="<?php echo generateCSRFToken(); ?>">
+                                        <button type="submit" class="btn btn-sm btn-success">Confirm</button>
+                                    </form>
+                                <?php endif; ?>
+                                <?php if (hasRole(['admin', 'staff']) && ($row['status'] ?? 'pending') === 'confirmed'): ?>
+                                    <form method="POST" action="update_appointment_status.php" style="display:inline;">
+                                        <input type="hidden" name="AppointmentID" value="<?php echo sanitize($row['AppointmentID']); ?>">
+                                        <input type="hidden" name="status" value="completed">
+                                        <input type="hidden" name="csrf_token" value="<?php echo generateCSRFToken(); ?>">
+                                        <button type="submit" class="btn btn-sm btn-primary">Complete</button>
+                                    </form>
+                                <?php endif; ?>
+                                <?php if (hasRole(['admin', 'staff']) && ($row['status'] ?? 'pending') !== 'cancelled'): ?>
+                                    <form method="POST" action="update_appointment_status.php" style="display:inline;" onsubmit="return confirm('Cancel this appointment?');">
+                                        <input type="hidden" name="AppointmentID" value="<?php echo sanitize($row['AppointmentID']); ?>">
+                                        <input type="hidden" name="status" value="cancelled">
+                                        <input type="hidden" name="csrf_token" value="<?php echo generateCSRFToken(); ?>">
+                                        <button type="submit" class="btn btn-sm btn-danger">Cancel</button>
+                                    </form>
+                                <?php endif; ?>
                                 <a href="edit_appointment.php?id=<?php echo urlencode($row['AppointmentID']); ?>" class="btn btn-sm btn-primary">Edit</a>
                                 <form method="POST" action="delete_appointment.php" style="display:inline;" onsubmit="return confirm('Delete this appointment?');">
                                     <input type="hidden" name="AppointmentID" value="<?php echo sanitize($row['AppointmentID']); ?>">
@@ -122,7 +155,7 @@ require_once __DIR__ . '/../includes/header.php';
                         </tr>
                     <?php endwhile; ?>
                 <?php else: ?>
-                    <tr><td colspan="6" style="text-align: center;">No appointments found</td></tr>
+                    <tr><td colspan="7" style="text-align: center;">No appointments found</td></tr>
                 <?php endif; ?>
             </tbody>
         </table>

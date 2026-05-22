@@ -3,6 +3,7 @@ session_start();
 require_once __DIR__ . '/../includes/db.php';
 require_once __DIR__ . '/../includes/functions.php';
 require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/../includes/audit.php';
 requireLogin();
 requireRole('admin');
 
@@ -25,6 +26,7 @@ if ($userId === $_SESSION['user_id']) {
 $stmt = mysqli_prepare($DbConnect, "DELETE FROM users WHERE id = ?");
 mysqli_stmt_bind_param($stmt, "i", $userId);
 if (mysqli_stmt_execute($stmt)) {
+    logAction($DbConnect, 'DELETE', 'users', $userId, 'User deleted');
     setFlash('success', 'User deleted successfully!');
 } else {
     setFlash('error', 'Failed to delete user.');

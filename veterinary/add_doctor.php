@@ -4,6 +4,7 @@ require_once __DIR__ . '/../includes/db.php';
 require_once __DIR__ . '/../includes/functions.php';
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/notifications.php';
+require_once __DIR__ . '/../includes/audit.php';
 requireLogin();
 requireRole(['admin', 'staff']);
 
@@ -31,12 +32,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } else {
                 $stmt = mysqli_prepare($DbConnect, "INSERT INTO doctor_information (DoctorID, Name, Specialization, Contact) VALUES (?, ?, ?, ?)");
                 mysqli_stmt_bind_param($stmt, "ssss", $DoctorID, $Name, $Specialization, $Contact);
-                if (mysqli_stmt_execute($stmt)) {
-                    $adminResult = mysqli_query($DbConnect, "SELECT id FROM users WHERE role='admin'");
-                    while ($admin = mysqli_fetch_assoc($adminResult)) {
-                        createNotification($DbConnect, $admin['id'], 'New Doctor Added', $Name . ' (' . $Specialization . ') has been added.', 'info');
-                    }
-                    setFlash('success', 'Doctor added successfully!');
+                    if (mysqli_stmt_execute($stmt)) {
+                        $adminResult = mysqli_query($DbConnect, "SELECT id FROM users WHERE role='admin'");
+                        while ($admin = mysqli_fetch_assoc($adminResult)) {
+                            createNotification($DbConnect, $admin['id'], 'New Doctor Added', $Name . ' (' . $Specialization . ') has been added.', 'info');
+                        }
+                        logAction($DbConnect, 'CREATE', 'doctor_information', $DoctorID, 'Doctor ' . $Name . ' added');
+                        setFlash('success', 'Doctor added successfully!');
                     redirect('/pet-management/veterinary/doctors.php');
                 } else {
                     $errors['general'] = 'Failed to add doctor.';

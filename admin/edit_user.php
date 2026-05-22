@@ -3,6 +3,7 @@ session_start();
 require_once __DIR__ . '/../includes/db.php';
 require_once __DIR__ . '/../includes/functions.php';
 require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/../includes/audit.php';
 requireLogin();
 requireRole('admin');
 
@@ -64,6 +65,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
 
             if (empty($errors) && mysqli_stmt_execute($stmt)) {
+                logAction($DbConnect, 'UPDATE', 'users', $userId, 'User ' . $username . ' updated (role: ' . $role . ')');
                 setFlash('success', 'User updated successfully!');
                 redirect('/pet-management/admin/users.php');
             } elseif (empty($errors)) {

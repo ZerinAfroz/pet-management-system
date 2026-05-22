@@ -22,6 +22,9 @@ require_once __DIR__ . '/../includes/header.php';
 
 <div class="container">
     <h1>Adoption Records</h1>
+    <?php if (hasRole(['admin', 'staff'])): ?>
+        <a href="export_adoptions.php" class="btn btn-sm btn-primary" style="margin-bottom:15px;">Export CSV</a>
+    <?php endif; ?>
     
     <div class="table-responsive">
         <table>
