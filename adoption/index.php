@@ -79,7 +79,6 @@ require_once __DIR__ . '/../includes/header.php';
 <div class="container">
     <div class="hero">
         <h1>Welcome to Pet Adoption</h1>
-        <p class="motto" style="color: white;">"Create happiness, save lives..."</p>
     </div>
 
     <div class="form-container">
@@ -130,7 +129,7 @@ require_once __DIR__ . '/../includes/header.php';
             <div class="form-group">
                 <label for="photo">Pet Photo:</label>
                 <input type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/webp,image/gif">
-                <small style="color:var(--gray);">Optional. Max 5MB. JPG, PNG, WebP, GIF.</small>
+                <small class="text-muted">Optional. Max 5MB. JPG, PNG, WebP, GIF.</small>
             </div>
             <button type="submit" class="btn btn-success btn-block">Add to Pet List</button>
         </form>

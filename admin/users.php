@@ -19,7 +19,7 @@ require_once __DIR__ . '/../includes/header.php';
 
 <div class="container">
     <h1>User Management</h1>
-    <a href="create_user.php" class="btn btn-primary" style="margin-bottom:15px;">+ Add User</a>
+    <a href="create_user.php" class="btn btn-primary mb-15">+ Add User</a>
     
     <div class="table-responsive">
         <table>
@@ -53,13 +53,13 @@ require_once __DIR__ . '/../includes/header.php';
                                         <button type="submit" class="btn btn-sm btn-danger">Delete</button>
                                     </form>
                                 <?php else: ?>
-                                    <span style="color:var(--gray);font-size:12px;">(You)</span>
+                                    <span class="text-muted" style="font-size:12px;">(You)</span>
                                 <?php endif; ?>
                             </td>
                         </tr>
                     <?php endforeach; ?>
                 <?php else: ?>
-                    <tr><td colspan="5" style="text-align: center;">No users found</td></tr>
+                    <tr><td colspan="5" class="text-center">No users found</td></tr>
                 <?php endif; ?>
             </tbody>
         </table>

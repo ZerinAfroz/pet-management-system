@@ -17,35 +17,19 @@ require_once __DIR__ . '/includes/header.php';
 ?>
 <?php require_once __DIR__ . '/includes/navbar.php'; ?>
 <div class="container">
-    <div class="card" style="max-width: 600px; margin: 0 auto; padding: 30px;">
-        <div style="text-align: center; margin-bottom: 30px;">
-            <div style="width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, #667eea, #764ba2); color: white; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 700; margin: 0 auto 15px;">
-                <?php echo strtoupper(substr(sanitize($user['username']), 0, 1)); ?>
-            </div>
-            <h1 style="margin: 0;"><?php echo sanitize($user['username']); ?></h1>
-            <span class="status-badge status-<?php echo $user['role'] === 'admin' ? 'confirmed' : ($user['role'] === 'staff' ? 'pending' : 'completed'); ?>">
-                <?php echo sanitize(ucfirst($user['role'])); ?>
-            </span>
+    <div class="card profile-card">
+        <div class="profile-header">
+            <div class="profile-avatar"><?php echo strtoupper(substr(sanitize($user['username']), 0, 1)); ?></div>
+            <h1><?php echo sanitize($user['username']); ?></h1>
+            <span class="role-badge role-<?php echo sanitize($user['role']); ?>"><?php echo sanitize(ucfirst($user['role'])); ?></span>
         </div>
-        <table style="width: 100%;">
-            <tr>
-                <td style="padding: 10px; font-weight: 600; color: var(--gray);">User ID</td>
-                <td style="padding: 10px;"><?php echo sanitize($user['id']); ?></td>
-            </tr>
-            <tr>
-                <td style="padding: 10px; font-weight: 600; color: var(--gray);">Username</td>
-                <td style="padding: 10px;"><?php echo sanitize($user['username']); ?></td>
-            </tr>
-            <tr>
-                <td style="padding: 10px; font-weight: 600; color: var(--gray);">Role</td>
-                <td style="padding: 10px;"><?php echo sanitize(ucfirst($user['role'])); ?></td>
-            </tr>
-            <tr>
-                <td style="padding: 10px; font-weight: 600; color: var(--gray);">Member Since</td>
-                <td style="padding: 10px;"><?php echo sanitize(date('F j, Y', strtotime($user['created_at']))); ?></td>
-            </tr>
+        <table class="profile-table">
+            <tr><td class="profile-label">User ID</td><td><?php echo sanitize($user['id']); ?></td></tr>
+            <tr><td class="profile-label">Username</td><td><?php echo sanitize($user['username']); ?></td></tr>
+            <tr><td class="profile-label">Role</td><td><?php echo sanitize(ucfirst($user['role'])); ?></td></tr>
+            <tr><td class="profile-label">Member Since</td><td><?php echo sanitize(date('F j, Y', strtotime($user['created_at']))); ?></td></tr>
         </table>
-        <div style="margin-top: 20px; text-align: center;">
+        <div class="profile-actions">
             <a href="/pet-management/password_change.php" class="btn btn-primary">Change Password</a>
         </div>
     </div>

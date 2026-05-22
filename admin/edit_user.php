@@ -113,7 +113,7 @@ require_once __DIR__ . '/../includes/header.php';
                 </select>
             </div>
             <button type="submit" class="btn btn-primary btn-block">Update User</button>
-            <a href="users.php" class="btn btn-danger btn-block" style="margin-top:10px;">Cancel</a>
+            <a href="users.php" class="btn btn-danger btn-block" class="mt-10">Cancel</a>
         </form>
     </div>
 </div>

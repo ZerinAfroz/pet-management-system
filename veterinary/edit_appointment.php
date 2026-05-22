@@ -64,7 +64,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     createNotification($DbConnect, $admin['id'], 'Appointment Updated', 'Appointment for ' . ($petInfo['PetName'] ?? $PetID) . ' has been rescheduled to ' . $Date . '.', 'info');
                 }
 
-                logAction($DbConnect, 'UPDATE', 'appointment_information', $AppointmentID, 'Appointment rescheduled to ' . $Date);
+                logAction($DbConnect, 'UPDATE', 'appointment_information', $appointmentId, 'Appointment rescheduled to ' . $Date);
 
                 setFlash('success', 'Appointment updated successfully!');
                 redirect('/pet-management/veterinary/appointments.php');
@@ -129,7 +129,7 @@ require_once __DIR__ . '/../includes/header.php';
                 <?php if (!empty($errors['Reason'])): ?><ul class="error-list"><li><?php echo sanitize($errors['Reason']); ?></li></ul><?php endif; ?>
             </div>
             <button type="submit" class="btn btn-primary btn-block">Update Appointment</button>
-            <a href="appointments.php" class="btn btn-danger btn-block" style="margin-top:10px;">Cancel</a>
+            <a href="appointments.php" class="btn btn-danger btn-block" class="mt-10">Cancel</a>
         </form>
     </div>
 </div>

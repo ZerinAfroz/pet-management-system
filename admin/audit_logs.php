@@ -37,7 +37,7 @@ require_once __DIR__ . '/../includes/header.php';
                             </tr>
                         <?php endforeach; ?>
                     <?php else: ?>
-                        <tr><td colspan="7" style="text-align:center;">No audit logs yet</td></tr>
+                        <tr><td colspan="7" class="text-center">No audit logs yet</td></tr>
                     <?php endif; ?>
                 </tbody>
             </table>

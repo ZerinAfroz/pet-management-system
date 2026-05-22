@@ -99,13 +99,13 @@ require_once __DIR__ . '/../includes/header.php';
                 <?php if (!empty($pet['photo'])): ?>
                     <img src="/pet-management/assets/uploads/pets/<?php echo sanitize($pet['photo']); ?>" alt="<?php echo sanitize($pet['PetName']); ?>" class="pet-thumb-edit">
                 <?php else: ?>
-                    <p style="color:var(--gray);font-size:14px;">No photo uploaded</p>
+                    <p class="text-muted">No photo uploaded</p>
                 <?php endif; ?>
             </div>
             <div class="form-group">
                 <label for="photo">Change Photo:</label>
                 <input type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/webp,image/gif">
-                <small style="color:var(--gray);">Max 5MB. JPG, PNG, WebP, GIF.</small>
+                <small class="text-muted">Max 5MB. JPG, PNG, WebP, GIF.</small>
             </div>
             <div class="form-group">
                 <label>Pet Name:</label>
@@ -130,7 +130,7 @@ require_once __DIR__ . '/../includes/header.php';
                 </select>
             </div>
             <button type="submit" class="btn btn-primary btn-block">Update Pet</button>
-            <a href="pets.php" class="btn btn-danger btn-block" style="margin-top:10px;">Cancel</a>
+            <a href="pets.php" class="btn btn-danger btn-block" class="mt-10">Cancel</a>
         </form>
     </div>
 </div>

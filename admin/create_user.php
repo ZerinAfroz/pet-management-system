@@ -83,7 +83,7 @@ require_once __DIR__ . '/../includes/header.php';
                 <?php if (!empty($errors['role'])): ?><ul class="error-list"><li><?php echo sanitize($errors['role']); ?></li></ul><?php endif; ?>
             </div>
             <button type="submit" class="btn btn-success btn-block">Create User</button>
-            <a href="users.php" class="btn btn-danger btn-block" style="margin-top:10px;">Cancel</a>
+            <a href="users.php" class="btn btn-danger btn-block" class="mt-10">Cancel</a>
         </form>
     </div>
 </div>

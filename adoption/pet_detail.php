@@ -53,7 +53,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <?php echo sanitize(ucfirst($pet['Status'])); ?>
                 </span>
                 <?php if ($pet['Status'] === 'available'): ?>
-                    <div style="margin-top:15px;">
+                    <div class="mt-15">
                         <a href="adopt.php?id=<?php echo urlencode($pet['PetID']); ?>" class="btn btn-success">Adopt Now</a>
                     </div>
                 <?php endif; ?>
@@ -61,7 +61,7 @@ require_once __DIR__ . '/../includes/header.php';
         </div>
 
         <?php if (!empty($adoptions)): ?>
-            <div class="card" style="margin-top:20px;">
+            <div class="card mt-20">
                 <h2>Adoption History</h2>
                 <table>
                     <thead><tr><th>Adopter</th><th>Contact</th><th>Date</th></tr></thead>
@@ -79,7 +79,7 @@ require_once __DIR__ . '/../includes/header.php';
         <?php endif; ?>
 
         <?php if (!empty($appointments) && hasRole(['admin', 'staff'])): ?>
-            <div class="card" style="margin-top:20px;">
+            <div class="card mt-20">
                 <h2>Veterinary Appointments</h2>
                 <table>
                     <thead><tr><th>Doctor</th><th>Date</th><th>Reason</th><th>Status</th></tr></thead>

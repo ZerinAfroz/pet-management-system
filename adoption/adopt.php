@@ -87,7 +87,7 @@ require_once __DIR__ . '/../includes/header.php';
 <div class="container">
     <div class="form-container">
         <h2>Adopt <?php echo sanitize($pet['PetName']); ?></h2>
-        <p style="text-align:center;color:var(--gray);margin-bottom:20px;">
+        <p class="text-muted" style="text-align:center;margin-bottom:20px;">
             <?php echo sanitize($pet['Breed']); ?>, Age: <?php echo sanitize($pet['Age']); ?> years
         </p>
         <?php if (!empty($errors['general'])): ?>
@@ -116,7 +116,7 @@ require_once __DIR__ . '/../includes/header.php';
                 <?php if (!empty($errors['Reason'])): ?><ul class="error-list"><li><?php echo sanitize($errors['Reason']); ?></li></ul><?php endif; ?>
             </div>
             <button type="submit" class="btn btn-success btn-block">Complete Adoption</button>
-            <a href="pets.php" class="btn btn-danger btn-block" style="margin-top:10px;">Cancel</a>
+            <a href="pets.php" class="btn btn-danger btn-block" class="mt-10">Cancel</a>
         </form>
     </div>
 </div>

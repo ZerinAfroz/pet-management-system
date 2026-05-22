@@ -71,10 +71,9 @@ require_once __DIR__ . '/../includes/header.php';
 <div class="container">
     <h1>Medicine Information</h1>
     <?php if (hasRole(['admin', 'staff'])): ?>
-        <a href="export_medicines.php" class="btn btn-sm btn-primary" style="margin-bottom:15px;">Export CSV</a>
+        <a href="export_medicines.php" class="btn btn-sm btn-primary mb-15">Export CSV</a>
     <?php endif; ?>
-    <p class="motto">To Buy Medicines Contact: 01307598687</p>
-    <a href="add_medicine.php" class="btn btn-primary" style="margin-bottom:15px;">+ Add Medicine</a>
+    <a href="add_medicine.php" class="btn btn-primary mb-15">+ Add Medicine</a>
     
     <div class="search-filter">
         <form method="GET" action="">
@@ -123,7 +122,7 @@ require_once __DIR__ . '/../includes/header.php';
                         </tr>
                     <?php endwhile; ?>
                 <?php else: ?>
-                    <tr><td colspan="5" style="text-align: center;">No medicines found</td></tr>
+                    <tr><td colspan="5" class="text-center">No medicines found</td></tr>
                 <?php endif; ?>
             </tbody>
         </table>

@@ -67,8 +67,8 @@ $csrf = generateCSRFToken();
     <title>Register - Pet Management</title>
     <link rel="stylesheet" href="/pet-management/css/style.css">
 </head>
-<body>
-    <div style="display: flex; justify-content: center; align-items: center; min-height: 100vh;">
+<body class="auth-page">
+    <div class="auth-wrapper">
         <div class="login-container">
             <h2>Create Account</h2>
             <?php if (!empty($errors['general'])): ?>
@@ -79,25 +79,25 @@ $csrf = generateCSRFToken();
                 <div class="input-field">
                     <input type="text" name="username" placeholder="Username" value="<?php echo sanitize($_POST['username'] ?? ''); ?>" required>
                     <?php if (!empty($errors['username'])): ?>
-                        <small style="color: #ff6b6b;"><?php echo sanitize($errors['username']); ?></small>
+                        <small class="text-error"><?php echo sanitize($errors['username']); ?></small>
                     <?php endif; ?>
                 </div>
                 <div class="input-field">
                     <input type="password" name="password" placeholder="Password (min 4 characters)" required>
                     <?php if (!empty($errors['password'])): ?>
-                        <small style="color: #ff6b6b;"><?php echo sanitize($errors['password']); ?></small>
+                        <small class="text-error"><?php echo sanitize($errors['password']); ?></small>
                     <?php endif; ?>
                 </div>
                 <div class="input-field">
                     <input type="password" name="confirm_password" placeholder="Confirm Password" required>
                     <?php if (!empty($errors['confirm_password'])): ?>
-                        <small style="color: #ff6b6b;"><?php echo sanitize($errors['confirm_password']); ?></small>
+                        <small class="text-error"><?php echo sanitize($errors['confirm_password']); ?></small>
                     <?php endif; ?>
                 </div>
                 <button class="btn" type="submit">Register</button>
             </form>
-            <div style="margin-top: 15px; color: white; font-size: 14px; text-align: center;">
-                <p>Already have an account? <a href="/pet-management/index.php" style="color: #ffc107;">Login here</a></p>
+            <div class="auth-footer">
+                <p>Already have an account? <a href="/pet-management/index.php" class="text-link">Login here</a></p>
             </div>
         </div>
     </div>

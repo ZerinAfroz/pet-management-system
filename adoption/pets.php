@@ -63,9 +63,8 @@ require_once __DIR__ . '/../includes/header.php';
 
 <div class="container">
     <h1>Pet Information</h1>
-    <p class="motto">"For adoption please contact +8801307465986"</p>
     <?php if (hasRole(['admin', 'staff'])): ?>
-        <a href="export_pets.php" class="btn btn-sm btn-primary" style="margin-bottom:15px;">Export CSV</a>
+        <a href="export_pets.php" class="btn btn-sm btn-primary mb-15">Export CSV</a>
     <?php endif; ?>
     
     <div class="search-filter">
@@ -133,7 +132,7 @@ require_once __DIR__ . '/../includes/header.php';
                         </tr>
                     <?php endwhile; ?>
                 <?php else: ?>
-                    <tr><td colspan="7" style="text-align: center;">No pets found</td></tr>
+                    <tr><td colspan="7" class="text-center">No pets found</td></tr>
                 <?php endif; ?>
             </tbody>
         </table>

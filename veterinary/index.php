@@ -87,7 +87,6 @@ require_once __DIR__ . '/../includes/header.php';
 <div class="container">
     <div class="hero">
         <h1>Welcome to PET-VET</h1>
-        <p class="motto" style="color: white;">"Your Pet, Our Responsibility.."</p>
     </div>
 
     <div class="form-container">

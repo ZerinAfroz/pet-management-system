@@ -82,7 +82,7 @@ require_once __DIR__ . '/../includes/header.php';
                 <?php if (!empty($errors['Price'])): ?><ul class="error-list"><li><?php echo sanitize($errors['Price']); ?></li></ul><?php endif; ?>
             </div>
             <button type="submit" class="btn btn-success btn-block">Add Medicine</button>
-            <a href="medicines.php" class="btn btn-danger btn-block" style="margin-top:10px;">Cancel</a>
+            <a href="medicines.php" class="btn btn-danger btn-block" class="mt-10">Cancel</a>
         </form>
     </div>
 </div>
