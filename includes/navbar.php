@@ -64,7 +64,7 @@ $isUser = in_array($current, ['profile', 'password']);
                 if (!empty($notifications)):
                     foreach ($notifications as $notif):
                 ?>
-                    <a href="/pet-management/notifications.php?action=read&id=<?php echo $notif['id']; ?>" class="notification-item <?php echo $notif['is_read'] ? 'read' : ''; ?>">
+                    <a href="/pet-management/notifications.php?action=read&id=<?php echo $notif['id']; ?>" class="notification-item <?php echo $notif['is_read'] ? 'read' : 'unread'; ?>">
                         <div class="notif-type type-<?php echo $notif['type']; ?>"></div>
                         <div class="notif-content">
                             <strong><?php echo sanitize($notif['title']); ?></strong>
@@ -83,7 +83,7 @@ $isUser = in_array($current, ['profile', 'password']);
     </div>
 
     <div class="nav-dropdown">
-        <button class="dropbtn user-btn <?php echo $isUser ? 'active' : ''; ?>">&#x1F464; <?php echo sanitize($_SESSION['username']); ?> ▾</button>
+        <button class="dropbtn user-btn <?php echo $isUser ? 'active' : ''; ?>"><span class="user-icon">&#x1F464;</span> <?php echo sanitize($_SESSION['username']); ?> ▾</button>
         <div class="dropdown-content dropdown-right">
             <a href="/pet-management/profile.php" class="<?php echo $current === 'profile' ? 'active' : ''; ?>">Profile</a>
             <a href="/pet-management/password_change.php" class="<?php echo $current === 'password' ? 'active' : ''; ?>">Change Password</a>

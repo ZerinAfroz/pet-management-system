@@ -77,7 +77,7 @@ require_once __DIR__ . '/../includes/header.php';
 <?php require_once __DIR__ . '/../includes/navbar.php'; ?>
 
 <div class="container">
-    <div class="hero">
+    <div class="landing-hero">
         <h1>Welcome to Pet Adoption</h1>
     </div>
 
@@ -132,6 +132,7 @@ require_once __DIR__ . '/../includes/header.php';
                 <small class="text-muted">Optional. Max 5MB. JPG, PNG, WebP, GIF.</small>
             </div>
             <button type="submit" class="btn btn-success btn-block">Add to Pet List</button>
+            <a href="pets.php" class="btn btn-danger btn-block mt-10">Cancel</a>
         </form>
     </div>
 </div>

@@ -82,12 +82,12 @@ require_once __DIR__ . '/../includes/header.php';
                 <textarea name="Description" rows="3"><?php echo sanitize($_POST['Description'] ?? $medicine['Description']); ?></textarea>
             </div>
             <div class="form-group">
-                <label>Price ($):</label>
+                <label>Price (BDT):</label>
                 <input type="number" name="Price" value="<?php echo sanitize($_POST['Price'] ?? $medicine['Price']); ?>" min="0" step="0.01" required>
                 <?php if (!empty($errors['Price'])): ?><ul class="error-list"><li><?php echo sanitize($errors['Price']); ?></li></ul><?php endif; ?>
             </div>
             <button type="submit" class="btn btn-primary btn-block">Update Medicine</button>
-            <a href="medicines.php" class="btn btn-danger btn-block" class="mt-10">Cancel</a>
+            <a href="medicines.php" class="btn btn-danger btn-block mt-10">Cancel</a>
         </form>
     </div>
 </div>

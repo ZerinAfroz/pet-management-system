@@ -73,7 +73,9 @@ require_once __DIR__ . '/../includes/header.php';
     <?php if (hasRole(['admin', 'staff'])): ?>
         <a href="export_medicines.php" class="btn btn-sm btn-primary mb-15">Export CSV</a>
     <?php endif; ?>
-    <a href="add_medicine.php" class="btn btn-primary mb-15">+ Add Medicine</a>
+    <?php if (hasRole(['admin', 'staff'])): ?>
+        <a href="add_medicine.php" class="btn btn-primary mb-15">+ Add Medicine</a>
+    <?php endif; ?>
     
     <div class="search-filter">
         <form method="GET" action="">
@@ -110,14 +112,16 @@ require_once __DIR__ . '/../includes/header.php';
                             <td><?php echo sanitize($row['MedicineID']); ?></td>
                             <td><?php echo sanitize($row['Name']); ?></td>
                             <td><?php echo sanitize($row['Description']); ?></td>
-                            <td>$<?php echo number_format($row['Price'], 2); ?></td>
+                            <td>BDT <?php echo number_format($row['Price'], 2); ?></td>
                             <td class="actions">
-                                <a href="edit_medicine.php?id=<?php echo urlencode($row['MedicineID']); ?>" class="btn btn-sm btn-primary">Edit</a>
-                                <form method="POST" action="delete_medicine.php" style="display:inline;" onsubmit="return confirm('Delete this medicine?');">
-                                    <input type="hidden" name="MedicineID" value="<?php echo sanitize($row['MedicineID']); ?>">
-                                    <input type="hidden" name="csrf_token" value="<?php echo generateCSRFToken(); ?>">
-                                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
-                                </form>
+                                <?php if (hasRole(['admin', 'staff'])): ?>
+                                    <a href="edit_medicine.php?id=<?php echo urlencode($row['MedicineID']); ?>" class="btn btn-sm btn-primary">Edit</a>
+                                    <form method="POST" action="delete_medicine.php" class="d-inline" onsubmit="return confirm('Delete this medicine?');">
+                                        <input type="hidden" name="MedicineID" value="<?php echo sanitize($row['MedicineID']); ?>">
+                                        <input type="hidden" name="csrf_token" value="<?php echo generateCSRFToken(); ?>">
+                                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                    </form>
+                                <?php endif; ?>
                             </td>
                         </tr>
                     <?php endwhile; ?>

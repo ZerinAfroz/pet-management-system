@@ -69,7 +69,9 @@ require_once __DIR__ . '/../includes/header.php';
     <?php if (hasRole(['admin', 'staff'])): ?>
         <a href="export_doctors.php" class="btn btn-sm btn-primary mb-15">Export CSV</a>
     <?php endif; ?>
-    <a href="add_doctor.php" class="btn btn-primary mb-15">+ Add Doctor</a>
+    <?php if (hasRole(['admin', 'staff'])): ?>
+        <a href="add_doctor.php" class="btn btn-primary mb-15">+ Add Doctor</a>
+    <?php endif; ?>
     
     <div class="search-filter">
         <form method="GET" action="">
@@ -114,12 +116,14 @@ require_once __DIR__ . '/../includes/header.php';
                             <td><?php echo sanitize($row['Specialization']); ?></td>
                             <td><?php echo sanitize($row['Contact']); ?></td>
                             <td class="actions">
-                                <a href="edit_doctor.php?id=<?php echo urlencode($row['DoctorID']); ?>" class="btn btn-sm btn-primary">Edit</a>
-                                <form method="POST" action="delete_doctor.php" style="display:inline;" onsubmit="return confirm('Delete this doctor?');">
-                                    <input type="hidden" name="DoctorID" value="<?php echo sanitize($row['DoctorID']); ?>">
-                                    <input type="hidden" name="csrf_token" value="<?php echo generateCSRFToken(); ?>">
-                                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
-                                </form>
+                                <?php if (hasRole(['admin', 'staff'])): ?>
+                                    <a href="edit_doctor.php?id=<?php echo urlencode($row['DoctorID']); ?>" class="btn btn-sm btn-primary">Edit</a>
+                                    <form method="POST" action="delete_doctor.php" class="d-inline" onsubmit="return confirm('Delete this doctor?');">
+                                        <input type="hidden" name="DoctorID" value="<?php echo sanitize($row['DoctorID']); ?>">
+                                        <input type="hidden" name="csrf_token" value="<?php echo generateCSRFToken(); ?>">
+                                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                    </form>
+                                <?php endif; ?>
                             </td>
                         </tr>
                     <?php endwhile; ?>

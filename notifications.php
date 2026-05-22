@@ -28,19 +28,24 @@ require_once __DIR__ . '/includes/header.php';
 <?php require_once __DIR__ . '/includes/navbar.php'; ?>
 
 <div class="container">
-    <h1>Notifications</h1>
-    <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+        <h1 style="margin:0;">Notifications</h1>
+        <?php if (!empty($notifications)): ?>
+            <a href="?action=mark_all" class="btn btn-sm btn-outline">Mark all read</a>
+        <?php endif; ?>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden;">
         <?php if (!empty($notifications)): ?>
             <?php foreach ($notifications as $notif): ?>
-                <div class="notif-row <?php echo $notif['is_read'] ? 'read' : ''; ?>">
-                    <div class="notif-type-badge type-<?php echo $notif['type']; ?>"></div>
+                <div class="notif-page-row type-<?php echo $notif['type']; ?> <?php echo $notif['is_read'] ? 'read' : 'unread'; ?>">
+                    <div class="notif-page-badge type-<?php echo $notif['type']; ?>"></div>
                     <div class="notif-body">
                         <h3><?php echo sanitize($notif['title']); ?></h3>
                         <p><?php echo sanitize($notif['message']); ?></p>
                         <small><?php echo sanitize($notif['created_at']); ?></small>
                     </div>
                     <?php if (!$notif['is_read']): ?>
-                        <a href="?action=read&id=<?php echo $notif['id']; ?>" class="btn btn-sm btn-primary">Mark Read</a>
+                        <a href="?action=read&id=<?php echo $notif['id']; ?>" class="btn btn-sm btn-primary" style="flex-shrink:0;">Mark Read</a>
                     <?php endif; ?>
                 </div>
             <?php endforeach; ?>

@@ -85,7 +85,7 @@ require_once __DIR__ . '/../includes/header.php';
 <?php require_once __DIR__ . '/../includes/navbar.php'; ?>
 
 <div class="container">
-    <div class="hero">
+    <div class="landing-hero">
         <h1>Welcome to PET-VET</h1>
     </div>
 
@@ -140,12 +140,13 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
             <div class="form-group">
                 <label for="Reason">Reason:</label>
-                <input type="text" id="Reason" name="Reason" value="<?php echo sanitize($_POST['Reason'] ?? ''); ?>" required>
+                <textarea id="Reason" name="Reason" rows="3" required><?php echo sanitize($_POST['Reason'] ?? ''); ?></textarea>
                 <?php if (!empty($errors['Reason'])): ?>
                     <ul class="error-list"><li><?php echo sanitize($errors['Reason']); ?></li></ul>
                 <?php endif; ?>
             </div>
             <button type="submit" class="btn btn-success btn-block">Book Appointment</button>
+            <a href="appointments.php" class="btn btn-danger btn-block mt-10">Cancel</a>
         </form>
     </div>
 </div>

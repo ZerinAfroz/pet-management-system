@@ -47,7 +47,7 @@ require_once __DIR__ . '/../includes/header.php';
                             <td class="actions">
                                 <a href="edit_user.php?id=<?php echo urlencode($user['id']); ?>" class="btn btn-sm btn-primary">Edit</a>
                                 <?php if ($user['id'] !== $_SESSION['user_id']): ?>
-                                    <form method="POST" action="delete_user.php" style="display:inline;" onsubmit="return confirm('Delete this user?');">
+                                    <form method="POST" action="delete_user.php" class="d-inline" onsubmit="return confirm('Delete this user?');">
                                         <input type="hidden" name="user_id" value="<?php echo sanitize($user['id']); ?>">
                                         <input type="hidden" name="csrf_token" value="<?php echo generateCSRFToken(); ?>">
                                         <button type="submit" class="btn btn-sm btn-danger">Delete</button>

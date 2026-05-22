@@ -119,12 +119,14 @@ require_once __DIR__ . '/../includes/header.php';
                                 <?php echo sanitize(ucfirst($row['Status'])); ?>
                             </td>
                             <td class="actions">
-                                <a href="edit_pet.php?id=<?php echo urlencode($row['PetID']); ?>" class="btn btn-sm btn-primary">Edit</a>
-                                <form method="POST" action="delete_pet.php" style="display:inline;" onsubmit="return confirm('Delete this pet?');">
-                                    <input type="hidden" name="PetID" value="<?php echo sanitize($row['PetID']); ?>">
-                                    <input type="hidden" name="csrf_token" value="<?php echo generateCSRFToken(); ?>">
-                                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
-                                </form>
+                                <?php if (hasRole(['admin', 'staff'])): ?>
+                                    <a href="edit_pet.php?id=<?php echo urlencode($row['PetID']); ?>" class="btn btn-sm btn-primary">Edit</a>
+                                    <form method="POST" action="delete_pet.php" class="d-inline" onsubmit="return confirm('Delete this pet?');">
+                                        <input type="hidden" name="PetID" value="<?php echo sanitize($row['PetID']); ?>">
+                                        <input type="hidden" name="csrf_token" value="<?php echo generateCSRFToken(); ?>">
+                                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                    </form>
+                                <?php endif; ?>
                                 <?php if ($row['Status'] === 'available'): ?>
                                     <a href="adopt.php?id=<?php echo urlencode($row['PetID']); ?>" class="btn btn-sm btn-success">Adopt Now</a>
                                 <?php endif; ?>

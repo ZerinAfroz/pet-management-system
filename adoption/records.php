@@ -57,14 +57,16 @@ require_once __DIR__ . '/../includes/header.php';
                             <td><?php echo sanitize($row['Address']); ?></td>
                             <td><?php echo sanitize($row['AdoptionDate']); ?></td>
                             <td class="actions">
-                                <form method="POST" action="delete_adoption.php" style="display:inline-flex;align-items:center;gap:8px;" onsubmit="return confirm('Delete this adoption record?');">
-                                    <input type="hidden" name="AdoptionID" value="<?php echo sanitize($row['AdoptionID']); ?>">
-                                    <input type="hidden" name="csrf_token" value="<?php echo generateCSRFToken(); ?>">
-                                    <label style="font-size:12px;white-space:nowrap;">
-                                        <input type="checkbox" name="revert_status"> Revert to available
-                                    </label>
-                                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
-                                </form>
+                                <?php if (hasRole(['admin', 'staff'])): ?>
+                                    <form method="POST" action="delete_adoption.php" style="display:inline-flex;align-items:center;gap:8px;" onsubmit="return confirm('Delete this adoption record?');">
+                                        <input type="hidden" name="AdoptionID" value="<?php echo sanitize($row['AdoptionID']); ?>">
+                                        <input type="hidden" name="csrf_token" value="<?php echo generateCSRFToken(); ?>">
+                                        <label style="font-size:12px;white-space:nowrap;">
+                                            <input type="checkbox" name="revert_status"> Revert to available
+                                        </label>
+                                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                    </form>
+                                <?php endif; ?>
                             </td>
                         </tr>
                     <?php endwhile; ?>

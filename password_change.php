@@ -88,7 +88,7 @@ require_once __DIR__ . '/includes/header.php';
                 <?php endif; ?>
             </div>
             <button type="submit" class="btn btn-primary btn-block">Change Password</button>
-            <a href="/pet-management/dashboard.php" class="btn btn-danger btn-block" class="mt-10">Cancel</a>
+            <a href="/pet-management/dashboard.php" class="btn btn-danger btn-block mt-10">Cancel</a>
         </form>
     </div>
 </div>
