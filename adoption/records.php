@@ -8,8 +8,15 @@ requireLogin();
 $pageTitle = 'Adoption Records - Pet Management';
 $currentPage = 'adoption';
 
-$query = "SELECT * FROM adoption";
-$adoptionData = mysqli_query($DbConnect, $query);
+if (hasRole(['admin', 'staff'])) {
+    $query = "SELECT * FROM adoption";
+    $adoptionData = mysqli_query($DbConnect, $query);
+} else {
+    $stmt = mysqli_prepare($DbConnect, "SELECT * FROM adoption WHERE user_id = ?");
+    mysqli_stmt_bind_param($stmt, "i", $_SESSION['user_id']);
+    mysqli_stmt_execute($stmt);
+    $adoptionData = mysqli_stmt_get_result($stmt);
+}
 
 if (!$adoptionData) {
     die("Database query failed: " . mysqli_error($DbConnect));

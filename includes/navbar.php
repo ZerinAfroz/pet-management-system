@@ -18,6 +18,8 @@ $unreadCount = getUnreadCount($DbConnect, $_SESSION['user_id']);
         <a href="/pet-management/admin/users.php" class="<?php echo $current === 'users' ? 'active' : ''; ?>">Users</a>
         <a href="/pet-management/admin/audit_logs.php" class="<?php echo $current === 'audit' ? 'active' : ''; ?>">Audit Logs</a>
     <?php endif; ?>
+    <a href="/pet-management/profile.php" class="<?php echo $current === 'profile' ? 'active' : ''; ?>">Profile</a>
+    <a href="/pet-management/password_change.php" class="<?php echo $current === 'password' ? 'active' : ''; ?>">Password</a>
     <div class="notification-dropdown">
         <button class="notification-btn" onclick="toggleNotifications()">
             🔔<?php if ($unreadCount > 0): ?><span class="badge"><?php echo $unreadCount; ?></span><?php endif; ?>

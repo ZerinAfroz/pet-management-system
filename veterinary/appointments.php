@@ -22,6 +22,12 @@ $whereClauses = [];
 $params = [];
 $types = '';
 
+if (!hasRole(['admin', 'staff'])) {
+    $whereClauses[] = "a.user_id = ?";
+    $params[] = $_SESSION['user_id'];
+    $types .= 'i';
+}
+
 if (!empty($search)) {
     $whereClauses[] = "(a.AppointmentID LIKE ? OR a.Reason LIKE ? OR p.PetName LIKE ? OR d.Name LIKE ?)";
     $params[] = "%$search%";

@@ -26,7 +26,9 @@ CREATE TABLE IF NOT EXISTS `adoption` (
   `Address` TEXT,
   `Reason` TEXT,
   `AdoptionDate` DATE NOT NULL,
-  FOREIGN KEY (`PetID`) REFERENCES `pet_information`(`PetID`)
+  `user_id` INT DEFAULT NULL,
+  FOREIGN KEY (`PetID`) REFERENCES `pet_information`(`PetID`),
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE IF NOT EXISTS `doctor_information` (
@@ -50,8 +52,10 @@ CREATE TABLE IF NOT EXISTS `appointment_information` (
   `Date` DATE NOT NULL,
   `Reason` TEXT NOT NULL,
   `status` ENUM('pending', 'confirmed', 'completed', 'cancelled') DEFAULT 'pending',
+  `user_id` INT DEFAULT NULL,
   FOREIGN KEY (`PetID`) REFERENCES `pet_information`(`PetID`),
-  FOREIGN KEY (`DoctorID`) REFERENCES `doctor_information`(`DoctorID`)
+  FOREIGN KEY (`DoctorID`) REFERENCES `doctor_information`(`DoctorID`),
+  FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE IF NOT EXISTS `notifications` (

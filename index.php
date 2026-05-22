@@ -66,6 +66,7 @@ $csrf = generateCSRFToken();
             </form>
             <div style="margin-top: 15px; color: white; font-size: 14px;">
                 <p>Default: admin / password</p>
+                <p style="margin-top: 8px;">Don't have an account? <a href="/pet-management/register.php" style="color: #ffc107;">Register here</a></p>
             </div>
         </div>
     </div>

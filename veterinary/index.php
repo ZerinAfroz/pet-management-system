@@ -61,8 +61,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
 
             if (empty($errors)) {
-                $stmt = mysqli_prepare($DbConnect, "INSERT INTO appointment_information (AppointmentID, PetID, DoctorID, Date, Reason) VALUES (?, ?, ?, ?, ?)");
-                mysqli_stmt_bind_param($stmt, "sssss", $AppointmentID, $PetID, $DoctorID, $Date, $Reason);
+                $stmt = mysqli_prepare($DbConnect, "INSERT INTO appointment_information (AppointmentID, PetID, DoctorID, Date, Reason, user_id) VALUES (?, ?, ?, ?, ?, ?)");
+                mysqli_stmt_bind_param($stmt, "sssssi", $AppointmentID, $PetID, $DoctorID, $Date, $Reason, $_SESSION['user_id']);
                 
                 if (mysqli_stmt_execute($stmt)) {
                     createNotification($DbConnect, $_SESSION['user_id'], 'Appointment Booked', 'Your appointment has been booked for ' . $Date . '.', 'success');

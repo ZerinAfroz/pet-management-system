@@ -50,8 +50,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (empty($errors)) {
             $adoptionId = 'AD' . str_pad((string)random_int(1, 999), 3, '0', STR_PAD_LEFT);
 
-            $stmt = mysqli_prepare($DbConnect, "INSERT INTO adoption (AdoptionID, PetID, AdopterName, Contact, Address, Reason, AdoptionDate) VALUES (?, ?, ?, ?, ?, ?, CURDATE())");
-            mysqli_stmt_bind_param($stmt, "ssssss", $adoptionId, $petId, $AdopterName, $Contact, $Address, $Reason);
+            $stmt = mysqli_prepare($DbConnect, "INSERT INTO adoption (AdoptionID, PetID, AdopterName, Contact, Address, Reason, AdoptionDate, user_id) VALUES (?, ?, ?, ?, ?, ?, CURDATE(), ?)");
+            mysqli_stmt_bind_param($stmt, "ssssssi", $adoptionId, $petId, $AdopterName, $Contact, $Address, $Reason, $_SESSION['user_id']);
             if (mysqli_stmt_execute($stmt)) {
                 $updateStmt = mysqli_prepare($DbConnect, "UPDATE pet_information SET Status='adopted' WHERE PetID=?");
                 mysqli_stmt_bind_param($updateStmt, "s", $petId);

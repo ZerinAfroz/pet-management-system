@@ -192,6 +192,10 @@ require_once __DIR__ . '/includes/header.php';
                         <div class="action-icon action-icon-green">📋</div>
                         <div class="action-label">My Adoptions</div>
                     </a>
+                    <a href="/pet-management/veterinary/appointments.php" class="action-card">
+                        <div class="action-icon action-icon-blue">📅</div>
+                        <div class="action-label">My Appointments</div>
+                    </a>
                 <?php endif; ?>
                 
                 <?php if (hasRole('admin')): ?>
